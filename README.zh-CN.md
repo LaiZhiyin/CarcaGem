@@ -1,143 +1,148 @@
-<h1 align="left"><img src="docs/media/carcagem-board-game-logo.png" width="360" alt="CarcaGem Board Game"></h1>
-
-<p align="center"><strong>语言 / Language</strong>　<strong><a href="README.zh-CN.md">🇨🇳 简体中文</a></strong>　·　<a href="README.md">🇺🇸 English</a></p>
-
 <p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="docs/media/cover-mobile.svg">
-    <img src="docs/media/cover.svg" width="100%" alt="CarcaGem｜Board Game 桌游作品集封面：展示完整的 AI 编程产品流程、游戏信息和相连的海岛拼图">
-  </picture>
+  <img src="docs/media/v1.1.9/icon-underwater.png" width="88" alt="海底主题 CarcaGem 游戏图标">
+  &nbsp;&nbsp;
+  <img src="docs/media/v1.1.9/icon-twilight.png" width="88" alt="黄昏主题 CarcaGem 游戏图标">
 </p>
 
-**一款由真实玩家反馈推动、拥有可检查 AI 对手的网页策略桌游。**
+<h1 align="center">CarcaGem</h1>
 
-CarcaGem 面向在手机或电脑上游玩的休闲策略玩家，将拼图放置、区域占领和计分呈现在同一张桌面上。你可以与 AI 对战、与朋友轮流共用一台设备，或在线创建房间一起玩。
-
-项目由化学专业学生 **Jasmine Lai** 发起并主导，我使用 **Codex 作为 AI 编程工具**。我负责产品方向、界面设计、实现决策、部署和验证。[贡献与 AI 协作说明（英文）](docs/CONTRIBUTIONS.md)
+<p align="center"><strong>手绘水彩海岛拼图游戏 · 在线版本 1.1.9</strong></p>
 
 <p align="center">
-  <a href="https://carcagem.online/"><strong>开始游玩 ↗</strong></a> &nbsp; · &nbsp;
-  <a href="#一次-ai-决策演示"><strong>运行示例</strong></a> &nbsp; · &nbsp;
-  <a href="#三个值得阅读的代码入口"><strong>阅读代码</strong></a> &nbsp; · &nbsp;
-  <a href="docs/PLAYER_GUIDE.zh-CN.md">中文新手指南</a>
+  <a href="https://carcagem.online/"><strong>开始游玩 ↗</strong></a>
+  &nbsp;·&nbsp;
+  <a href="README.md">English</a>
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/laizhiyin/carcagem/main/public/backgrounds/carcagem_homepage.jpg" width="100%" alt="CarcaGem 桌游主题图，展示海洋与岛屿拼图世界">
-</p>
+CarcaGem 是一款适用于电脑和手机浏览器的回合制海岛拼图游戏。放置水彩拼图，连接沙滩与木栈道，用开拓者占据资源区域，并争取更高总分。你可以在本地与 AI 对战、共用一台设备轮流游戏，或邀请朋友进入在线房间。
 
-<table>
-  <tr>
-    <td width="50%" align="center"><strong>20+</strong><br>外部试玩玩家</td>
-    <td width="50%" align="center"><strong>100+</strong><br>与外部玩家进行的对局</td>
-  </tr>
-  <tr>
-    <td align="center"><strong>10+</strong><br>产品迭代</td>
-    <td align="center"><strong>65 项通过</strong><br>自动化测试</td>
-  </tr>
-</table>
+本文档根据线上 **1.1.9 · build 103943** 的实际界面和规则编写。游戏缺省采用 **海底** 主题，也可在设置中切换为 **黄昏** 主题。
 
-试玩和迭代数量为我本人记录；自动化测试结果可以按下文步骤复现。
+## 两套水彩主题
 
-<p align="center">
-  <img src="docs/media/gameplay.gif" width="840" alt="CarcaGem 实际游戏画面：AI 回合进行中，左侧显示剩余拼图数量">
-</p>
+蓝色开拓者站在拼图棋盘前，是两套主题共同的游戏主图标。切换 Watercolor Theme 后，首页主视觉、拼图、桌布、玩家信息框、弹窗、按键和计分图标都会同步切换。
 
-*真实游戏画面：查看拼图、观察 AI 行动，并看到桌面和分数如何变化。下方还提供完整的电脑端和手机端录像。*
-
-**3–5 分钟阅读路线：**先看一回合，再读三个代码入口，了解玩家反馈如何改变产品，最后复现验证结果。
-
-## 一次 AI 决策演示
-
-在[在线游戏](https://carcagem.online/)中选择 **Local Game（本地游戏）**，保留默认的人类和 AI 座位并开始游戏。点击高亮位置放置拼图，按 **R** 旋转，然后选择一个区域占领，或跳过本回合的占领操作。接下来轮到 AI 行动。
-
-如果你想复现一组固定的「输入 → 决策 → 输出」，需要 Node.js 24 和仓库锁定的依赖版本：
-
-```sh
-npm ci && npm run demo
-```
-
-| 步骤 | 可查看的内容 |
+| 海底 · 缺省主题 | 黄昏 |
 | --- | --- |
-| **输入** · [测试样例](examples/ai-turn.fixture.json) | 桌面已有 5 块拼图；抽到 20 号拼图；牌堆还剩 74 块；Nemo 还有 6 名探索者可用。 |
-| **决策** · [可运行示例](examples/ai-turn.ts) | AI 从公开局面中评估 48 个合法候选行动，选择放置于坐标 `(0, 2)`、旋转 `0` 度并占领 `road-0`。 |
-| **输出** · 已由断言验证 | 规则接受此行动；Nemo 获得 **2 分**；探索者返回；牌堆还剩 73 块，下一位行动玩家是 Ray。 |
+| <img src="docs/media/v1.1.9/icon-underwater.png" width="96" alt="海底主题图标：蓝色开拓者立于碧蓝海岛拼图前"> | <img src="docs/media/v1.1.9/icon-twilight.png" width="96" alt="黄昏主题图标：蓝色开拓者立于蓝紫色日落海岛拼图前"> |
+| <img src="docs/media/v1.1.9/theme-underwater.webp" width="100%" alt="海底主题首页主视觉：清澈蓝绿色海面环绕灯塔岛"> | <img src="docs/media/v1.1.9/theme-twilight.webp" width="100%" alt="黄昏主题首页主视觉：粉金日光照亮蓝紫色海面与灯塔岛"> |
+| 透明水光、奶油白沙与明亮日光。 | 蓝紫海面、粉金霞光与温暖暮色。 |
 
-这个演示为方便复现而固定了候选行动数量。正式游戏还会在时间限制内进行采样搜索。演示只用于讲解行动过程，不用于衡量 AI 的对战水平。
+### 首页 · 线上 1.1.9
 
-## 三个值得阅读的代码入口
-
-| 入口 | 建议查看的内容 | 测试或示例 |
-| --- | --- | --- |
-| [游戏状态与计分](src/engine/game.ts) | 回合推进、区域完成、探索者返还，以及确保游戏结束计分只执行一次的逻辑。 | [规则与资源守恒测试](test_ai_upgrade.ts) |
-| [AI 策略](src/engine/ai/strategy.ts) | 合法行动生成、拼图数量约束、经过校准的估值，以及有边界的对手应对搜索；AI 看不到牌堆的真实顺序。 | [公开信息与后备决策测试](test_ai_upgrade.ts)、[决策示例](examples/ai-turn.ts) |
-| [多人游戏服务器](src/server.ts) | 服务器对行动的校验、当前回合玩家的判定、拒绝过期的 AI 结果，以及后台任务调度。 | [房间开始](test_network_start.ts)、[状态同步](test_online_bonus_sync.ts)、[工作线程失败处理](test_ai_pool.ts) |
-
-游戏对手由符号规则、搜索和经验校准的估值共同组成；它在浏览器和服务器工作线程中运行，不依赖外部推理服务。[系统架构（英文）](docs/architecture.md)
-
-## 玩家反馈如何改变了产品
-
-玩家希望随时知道还剩多少拼图。我将这个请求理解为一项帮助玩家规划的需求：数量信息要能在**回合进行中**查看，已经耗尽的拼图类型也要保留显示，而且不能把手上已抽出的拼图重复算进牌堆。
-
-我在本地和在线游戏中加入了一个包含 25 种拼图的数量面板。放置拼图或本地撤销之后，数量会更新；按 Escape 关闭面板时，键盘焦点会回到原来的控件。[面板实现](src/components/RemainingTilesPanel.tsx) · [四项回归测试](test_remaining_tiles.ts)
-
-<details>
-<summary>查看已实现的剩余拼图面板</summary>
-
-![AI 对局中的剩余拼图面板，列出全部 25 种拼图及数量](docs/media/remaining-tiles.png)
-
-</details>
-
-玩家也希望 AI 更强。我改进了它的决策流程，并让本地和在线游戏使用同一套正式策略。关于 AI 对战人类玩家的观察仍属定性经验；目前没有声称完成了受控的人类胜率测试。
-
-## 开发 CarcaGem 带给我的成长
-
-> 一开始，我会把看起来不对的地方截图发给 Codex。即使问题被反复修复，我仍然没有信心，因为我还说不清问题是怎么产生的。转折点是我开始为区域和边缘命名，写下预期分数，并把这些状态展示出来。我发现，想要更有效地使用 AI，就要先把自己要它证明的事情说得更具体。
-
-*内容摘译自我的开发笔记。* [五条工程实践体会（英文）](docs/DEVELOPMENT_NOTES.md)分别关联当前的数据模型、图遍历、测试和面向玩家的状态反馈。
-
-## 如何核对项目证据
-
-| 观点 | 证据和适用范围 |
+| 海底 · 缺省主题 | 黄昏 |
 | --- | --- |
-| 游戏行为经过验证。 | **11 个测试文件中的 65 项测试**在本地通过；固定 AI 示例还会检查行动、计分和探索者返还。[验证报告（英文）](docs/VALIDATION.md) |
-| 项目可以复现构建和检查。 | 前后端编译、测试、示例和资源审计可通过 `npm run verify` 和 [GitHub Actions](https://github.com/laizhiyin/carcagem/actions/workflows/verify.yml) 运行。 |
-| 产品经过外部玩家试玩。 | 仓库提供在线版本和电脑端、手机端录像；试玩数量来自我的记录，不代表经独立核验的留存率或在线时长。 |
-| 工程问题有据可查。 | 报告列出了 **41 项 ESLint 错误、1 项警告**，以及一个 3D 构建包体积警告；这些问题没有被算作通过项。 |
+| <img src="docs/media/v1.1.9/home-underwater.jpg" width="100%" alt="CarcaGem 1.1.9 海底主题首页实际截图"> | <img src="docs/media/v1.1.9/home-twilight.jpg" width="100%" alt="CarcaGem 1.1.9 黄昏主题首页实际截图"> |
 
-**工程取舍：**更强的搜索需要更多计算时间和工作线程。正式策略的搜索目标为 1.2 秒，服务器使用两个工作线程，并拒绝已经过期的结果。限定搜索预算有助于管理单次决策的开销，但它不是硬实时保证。
+首页提供 **Local Game**、**Online Game**、**How to Play** 和 **Settings**。如果已有本地存档，可以继续之前的对局；右下角按钮用于进入或退出全屏。
 
-### 本地构建和运行
+## How to Play｜游戏说明
 
-```sh
-npm ci
-npm run verify
-HOST=127.0.0.1 npm start
-```
+### 1. 选择游戏方式
 
-打开 `http://localhost:3001`。验证流程会先构建后端，再运行套接字测试。原始游戏录像使用 Git LFS，可在运行示例和测试时省略；如需获取录像，可执行 `git lfs pull`。
+**Local Game｜本地游戏**
 
-[产品简报（英文）](docs/PRD.md) · [系统架构（英文）](docs/architecture.md) · [验证报告（英文）](docs/VALIDATION.md) · [开发笔记（英文）](docs/DEVELOPMENT_NOTES.md) · [贡献与许可说明（英文）](docs/CONTRIBUTIONS.md) · [部署说明（英文）](docs/DEPLOYMENT.md)
+1. 选择 2 人、3 人或 4 人对局。
+2. 为每个席位选择头像、名字、5 种玩家颜色之一，以及 Human 或 AI 身份。缺省为 Player 1 是人类，其他席位为 AI。
+3. 选择 AI 难度 **Standard** 或 **Professional**，再选择地图：**Standard · 80 tiles** 或 **Expansion · 160 tiles**。
+4. 点击 **Start Game** 开始。游戏会保存本地对局，之后可从首页点击 **Resume Local Game** 继续。
 
-<details>
-<summary>电脑端和手机端完整游戏录像</summary>
+**Online Game｜在线游戏**
 
-### 电脑端游戏录像
+1. 创建私人房间，或输入朋友提供的 5 位房间码加入。
+2. 选择头像、席位颜色并填写名字。房主选择总席位数（2 至 4 人）、地图和 AI 难度。
+3. 房主可以用 AI 补齐空位。人类玩家点击 Ready；房间准备就绪后由房主开始游戏。
 
-时长：2 分 12 秒。
+在线房间最多 4 个总席位，可由真人与 AI 共同组成。房主负责房间选项和 AI 行动节奏。
 
-https://github.com/user-attachments/assets/0bf076af-8bc7-4395-8277-dcf74e529e89
+<img src="docs/media/v1.1.9/setup-local.jpg" width="100%" alt="本地开局设定实际画面：人数、头像、名字、五种席位颜色、人类或 AI、AI 难度与地图大小">
 
-[下载 1080p 电脑端原始录像](https://media.githubusercontent.com/media/laizhiyin/carcagem/main/public/backgrounds/carcagem1080p.mp4)
+### 2. 认识游戏桌面
 
-### 手机端游戏录像
+| 区域 | 用途 |
+| --- | --- |
+| **Next Tile** | 显示当前手牌、牌堆剩余数量和行动提示。右侧 **+** 按钮可打开 25 种拼图的数量列表。 |
+| **Players** | 显示每位玩家的头像、颜色、名字、身份和当前分数。展开后可查看剩余开拓者、已获得宝石奖励次数，以及道路、沙滩、灯塔和海面的预计终局分数。 |
+| **Action History** | 显示近期得分、宝石额外回合和最终排名。每条记录带有玩家颜色，以及对应的区域或宝石图标。 |
+| **棋盘** | 显示已经拼接的海岛，以及当前可放置的位置。 |
+| **左下角控制区** | 放大、缩小、Undo 和全屏按钮。 |
 
-时长：2 分 2 秒。
+组件左上角的六点把手可以拖动组件。Players 和 Action History 都能折叠。横屏时 Next Tile 和 Players 默认位于左侧，Action History 位于右侧；竖屏手机上，Players 位于左上，Next Tile 位于右上，Action History 位于右下。
 
-https://github.com/user-attachments/assets/2358b9d6-03a5-411f-be28-6d72b951f8c7
+<img src="docs/media/v1.1.9/table-desktop.jpg" width="100%" alt="CarcaGem 1.1.9 横屏游戏桌面：Next Tile、Players、Action History、迷雾揭示和可放置区域">
 
-[下载 1080p 手机端原始录像](https://media.githubusercontent.com/media/laizhiyin/carcagem/main/public/backgrounds/carcagem1080pmo.mp4)
+<p align="center"><img src="docs/media/v1.1.9/table-mobile.jpg" width="360" alt="CarcaGem 1.1.9 手机竖屏桌面：收缩的玩家栏、Next Tile、Action History 和棋盘控制"></p>
 
-</details>
+### 3. 每回合如何行动
 
-**联系：**[Jasmine Lai](mailto:jasminelai@foxmail.com)
+1. **放置抽到的拼图。** 在高亮的空位中选择一个与海岛相连的位置。拼图接触到的海面、沙滩和木栈道边缘都必须对应一致。电脑端将鼠标移到空位可预览拼图；点击预览或按 **R** 可以旋转。
+2. **派出开拓者，或保留开拓者。** 确认位置后，可以点击新拼图上的一个可用彩色小点，将开拓者派到道路、沙滩、灯塔或海面区域。已被占据的区域不能再次占领。也可以点击勾号或按 **Space**，本回合不放开拓者。
+3. **结束回合。** 完成的道路、沙滩和灯塔会结算分数，并返还对应开拓者。海面上的开拓者留到终局。之后系统自动为下一位玩家抽牌；获得宝石奖励时，会额外行动一回合。
+
+开局时，桌面覆盖柔和迷雾。放置拼图后，周围 3×3 范围逐步显现。新打开的合法空位会用淡色底纹提示；电脑端悬停、手机端点击合法空位时，才显示当前手牌预览。拼图必须和现有海岛连在一起，不能远距离放置。
+
+<img src="docs/media/v1.1.9/gameplay-walkthrough.gif" width="800" alt="游戏动画演示：初始棋盘、待放置拼图和可占据区域提示、随后进入下一位玩家回合">
+
+*动画来自 1.1.9 实际界面：初始棋盘 → 拼图与占领位置预览 → 下一位玩家行动。*
+
+### 4. 四类区域如何计分
+
+只有已经派出开拓者占据的区域才参与计分。连通区域中开拓者数量最多的玩家获得该区域全部分数；如果最高数量相同，所有并列玩家都获得完整分数。
+
+| 区域 | 拼图示例 | 完成时 | 游戏结束仍未完成时 |
+| --- | --- | --- | --- |
+| **道路 Road** | <img src="docs/media/v1.1.9/feature-road.jpg" width="92" alt="包含木栈道道路的水彩图块"> | 连通道路中的每块不同拼图计 1 分。 | 每块不同拼图计 1 分。 |
+| **沙滩 Beach** | <img src="docs/media/v1.1.9/feature-beach.jpg" width="92" alt="包含连通沙滩的水彩图块"> | 连通沙滩中的每块不同拼图计 2 分。 | 每块不同拼图计 1 分。 |
+| **灯塔 Lighthouse** | <img src="docs/media/v1.1.9/feature-lighthouse.jpg" width="92" alt="灯塔水彩图块"> | 周围八个位置全部放置拼图（包括四个对角）时计 9 分。 | 灯塔所在拼图计 1 分，周围每个已放置的拼图再计 1 分。 |
+| **海面 Sea** | <img src="docs/media/v1.1.9/feature-sea.jpg" width="92" alt="海面水彩图块"> | 海面分数在游戏结束时结算。 | 每片与该连通海面通过边缘相接的不同已封闭沙滩计 3 分。 |
+
+同一片沙滩即使多处接触同一个海面，也只计算一次。未完成沙滩、灯塔和只通过对角线接触的区域都不会产生海面分数。
+
+玩家卡里的 Road、Beach、Light、Sea 图标显示当前已占据区域的预计终局分数。区域尚未封闭时，这些预计分数尚未计入实时总分。
+
+### 5. 宝石、终局与分数复盘
+
+部分拼图带有宝石。如果被占据的**道路或沙滩**中包含宝石拼图，并且该区域完成，开拓者数量最多的玩家（若并列则所有并列者）会自动获得 **额外一回合**。宝石奖励无需手动确认：与玩家颜色一致的 **+1 turn** 宝石从拼图上升起，在玩家卡边缘稍作停留后，飞入宝石次数并翻转计数。
+
+牌堆抽完，或剩余拼图都无法合法放置时，对局结束。最终会为已占据但未完成的道路、沙滩和灯塔计算终局分数，再结算符合条件的海面。最高总分获胜；并列最高分共同获胜。打开声音后，当前玩家会听到对应的胜利或失败提示音。Winner 区域会显示获胜玩家的颜色、名字和头像，并播放彩带庆祝效果。
+
+在 Final Standings 中选择 **Score Stats**，可按六个类别比较分数：
+
+- **Road、Beach、Light** 显示已完成分数 / 区域最终总分；第二个数字包含未完成区域的终局分数。
+- **Sea** 是终局海面分数。
+- **Total** 是玩家最终总分。
+- **Gems** 是本局获得的宝石额外回合次数。
+
+各统计列中的最高数值会加粗。旧版存档缺少详细分项时显示短横线。
+
+游戏内置的 **How to Play** 对话框也包括拼图示例、剩余拼图数量、控制方式、策略提示和常见问题。
+
+<img src="docs/media/v1.1.9/how-to-play.jpg" width="100%" alt="CarcaGem 1.1.9 How to Play 说明对话框，含图文示例和规则章节">
+
+<img src="docs/media/v1.1.9/remaining-tiles.jpg" width="100%" alt="剩余拼图面板，列出全部 25 种拼图和牌堆数量">
+
+### 6. 设置与操作方式
+
+**Settings** 包含三项设置：
+
+- **Game Sound Effects**：打开或关闭放置、得分和终局音效。
+- **The Pace Of AI Turns**：选择 Relaxed、Balanced 或 Fast。它调整 AI 行动之间的等待节奏，不改变 AI 难度。
+- **Watercolor Theme**：在 Underwater 与 Twilight 之间切换。预览图使用相应主题的一张拼图。
+
+<img src="docs/media/v1.1.9/settings-themes.jpg" width="100%" alt="设置对话框：音效拨动开关、AI 节奏档位，以及海底和黄昏主题预览">
+
+| 输入方式 | 功能 |
+| --- | --- |
+| **R** | 旋转待放置的拼图。 |
+| **Space** | 不放置开拓者并结束回合。 |
+| **Esc** | 关闭对话框或拼图列表，或取消暂未确认的放置。 |
+| **Ctrl / ⌘ + Z** | 撤销可撤销的本地回合，或取消尚未确认的在线放置。 |
+| **电脑端** | 拖动或滚动来移动棋盘；按住 Ctrl 滚动可缩放。 |
+| **手机或平板** | 拖动移动棋盘，双指缩放，点击拼图或区域小点。 |
+
+对局中点击 **Return to Home** 会先提示确认，避免误退。本地对局可以从首页恢复；离开或刷新在线对局会断开房间连接。
+
+## 版本范围
+
+本文档和图片介绍线上 **1.1.9 · build 103943**。本次 GitHub 更新只包含 README 说明和展示素材，按要求不包含游戏源代码。
+

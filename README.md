@@ -1,143 +1,148 @@
-<h1 align="left"><img src="docs/media/carcagem-board-game-logo.png" width="360" alt="CarcaGem Board Game"></h1>
-
-<p align="center"><strong>Language / 语言</strong>　<strong><a href="README.md">🇺🇸 English</a></strong>　·　<a href="README.zh-CN.md">🇨🇳 简体中文</a></p>
-
 <p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="docs/media/cover-mobile.svg">
-    <img src="docs/media/cover.svg" width="100%" alt="CarcaGem｜Board Game — a full-loop AI coding product workflow, with game specifications and connected ocean island tiles">
-  </picture>
+  <img src="docs/media/v1.1.9/icon-underwater.png" width="88" alt="CarcaGem Underwater game icon">
+  &nbsp;&nbsp;
+  <img src="docs/media/v1.1.9/icon-twilight.png" width="88" alt="CarcaGem Twilight game icon">
 </p>
 
-**A browser strategy game built from player feedback, with an inspectable AI opponent.**
+<h1 align="center">CarcaGem</h1>
 
-For casual strategy players on phones and computers, CarcaGem makes tile placement, claiming and scoring visible in one board. Play against AI, share a device, or invite friends into an online room.
-
-Created and led by **Jasmine Lai**, a chemistry student using **Codex as an AI coding tool**. I owned product direction, UI, implementation decisions, deployment and validation. [Contribution boundaries](docs/CONTRIBUTIONS.md)
+<p align="center"><strong>A watercolor island tile game · Live version 1.1.9</strong></p>
 
 <p align="center">
-  <a href="https://carcagem.online/"><strong>PLAY CARCAGEM ↗</strong></a> &nbsp; · &nbsp;
-  <a href="#01--try-one-decision"><strong>TRY THE EXAMPLE</strong></a> &nbsp; · &nbsp;
-  <a href="#02--inspect-three-code-paths"><strong>INSPECT THE CODE</strong></a> &nbsp; · &nbsp;
-  <a href="docs/PLAYER_GUIDE.md">Player guide</a>
+  <a href="https://carcagem.online/"><strong>PLAY THE GAME ↗</strong></a>
+  &nbsp;·&nbsp;
+  <a href="README.zh-CN.md">简体中文说明</a>
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/laizhiyin/carcagem/main/public/backgrounds/carcagem_homepage.jpg" width="100%" alt="CarcaGem board game theme image showing the ocean island tile world">
-</p>
+CarcaGem is a turn-based island-building game for desktop and mobile browsers. Place watercolor tiles, connect beaches and boardwalks, claim features with your explorers, and compete for the highest score. Play locally against AI, share a device, or invite friends to an online room.
 
-<table>
-  <tr>
-    <td width="50%" align="center"><strong>20+</strong><br>External playtesters</td>
-    <td width="50%" align="center"><strong>100+</strong><br>Games with external players</td>
-  </tr>
-  <tr>
-    <td align="center"><strong>10+</strong><br>Product iterations</td>
-    <td align="center"><strong>65 passing</strong><br>Automated tests</td>
-  </tr>
-</table>
+This README documents the live **1.1.9 · build 103943** interface and rules. The default look is **Underwater**; **Twilight** is available from Settings.
 
-Playtesting and iteration counts are owner-reported. The automated results are reproducible below.
+## Two watercolor themes
 
-<p align="center">
-  <img src="docs/media/gameplay.gif" width="840" alt="Eight seconds of real CarcaGem gameplay, showing AI turns and the remaining-tile inventory">
-</p>
+The blue explorer icon appears over a miniature tile board in both themes. Changing the Watercolor Theme updates the home art, tiles, board surface, player panels, dialogs, controls, and score icons together.
 
-*Actual gameplay: inspect a tile, follow an AI turn, and see the board and scores change. Full desktop and mobile recordings are below.*
-
-**A 3–5 minute tour:** play a turn → inspect three code paths → follow a player request → reproduce the checks.
-
-## 01 / Try one decision
-
-In the [browser demo](https://carcagem.online/), choose **Local Game**, keep the default human/AI seats, and start. Select a highlighted placement, rotate with **R**, then claim a feature or skip. The AI takes the next turn.
-
-For a repeatable input → decision → output, use Node.js 24 and the committed lockfile:
-
-```sh
-npm ci && npm run demo
-```
-
-| Step | What you can inspect |
+| Underwater · default | Twilight |
 | --- | --- |
-| **Input** · [fixture](examples/ai-turn.fixture.json) | 5 board tiles; tile type 20 drawn; 74 tiles left; Nemo has 6 explorers available. |
-| **Decision** · [executable example](examples/ai-turn.ts) | Evaluate 48 legal candidates from the public snapshot; choose `(0, 2)`, rotation `0`, `road-0`. |
-| **Output** · asserted | Rules accept the move; Nemo gains **2 points**; the explorer returns; 73 tiles remain; Ray is next. |
+| <img src="docs/media/v1.1.9/icon-underwater.png" width="96" alt="Underwater icon: blue explorer on turquoise island tiles"> | <img src="docs/media/v1.1.9/icon-twilight.png" width="96" alt="Twilight icon: blue explorer on violet sunset island tiles"> |
+| <img src="docs/media/v1.1.9/theme-underwater.webp" width="100%" alt="Underwater landing artwork with a lighthouse island in clear turquoise water"> | <img src="docs/media/v1.1.9/theme-twilight.webp" width="100%" alt="Twilight landing artwork with a lighthouse island in rose-gold sunset light"> |
+| Clear turquoise water, cream-white sand, and airy daylight. | Blue-violet sea, rose-gold light, and a warm dusk sky. |
 
-This curated example uses a fixed candidate cap. Production also performs time-bounded sampled search; the example is not a strength benchmark.
+### Home screen · live 1.1.9
 
-## 02 / Inspect three code paths
-
-| Entry | What to inspect | Tests or sample |
-| --- | --- | --- |
-| [Game state and scoring](src/engine/game.ts) | Turn transitions, feature completion, explorer return and idempotent final scoring. | [Rules and conservation](test_ai_upgrade.ts) |
-| [AI policy](src/engine/ai/strategy.ts) | Legal candidates, inventory constraints, calibrated estimates and bounded opponent-aware search. Hidden deck order is excluded. | [Public-information/fallback tests](test_ai_upgrade.ts), [decision example](examples/ai-turn.ts) |
-| [Multiplayer server](src/server.ts) | Server-validated actions, turn ownership, stale-result rejection and worker scheduling. | [Room start](test_network_start.ts), [synchronization](test_online_bonus_sync.ts), [worker failure](test_ai_pool.ts) |
-
-The opponent combines symbolic rules, search and empirically calibrated estimates. It runs in browser/server workers without an external inference API. [Architecture](docs/architecture.md)
-
-## 03 / Follow a player request
-
-Players asked to see how many tiles remained. I treated this as a planning need: the answer had to be available **during a turn**, without hiding exhausted tile types or counting the tile already in hand.
-
-I added a 25-type inventory panel in local and online play. Counts update after a move or local undo; Escape closes it and restores focus. [Implementation](src/components/RemainingTilesPanel.tsx) · [Four regression tests](test_remaining_tiles.ts)
-
-<details>
-<summary>See the delivered inventory panel</summary>
-
-![Remaining Tiles panel with counts for all 25 types during an AI game](docs/media/remaining-tiles.png)
-
-</details>
-
-Players also requested a stronger AI. I improved its decision process and kept one production policy across local and online play. Human-strength observations remain qualitative; no controlled human win-rate study is claimed.
-
-## 04 / What building CarcaGem taught me
-
-> I began by sending Codex screenshots of things that looked wrong. Repeated fixes did not make me confident, because I could not yet explain the failure myself. The turning point was learning to name the regions and edges, write down the expected score, and make those states visible. I learned to use AI more effectively by becoming more precise about what the software had to prove.
-
-*Adapted from my development notes.* [Five engineering lessons](docs/DEVELOPMENT_NOTES.md) connect these experiences to the current data model, graph traversal, tests and player-facing feedback.
-
-## 05 / Check the evidence
-
-| Claim | Evidence and boundary |
+| Underwater · default | Twilight |
 | --- | --- |
-| Behavior is checked. | **65 tests in 11 files** pass locally; the fixed example also asserts the action, scoring and explorer return. [Validation](docs/VALIDATION.md) |
-| Delivery is reproducible. | Client/server compilation, tests, example and asset audit run through `npm run verify` and [GitHub Actions](https://github.com/laizhiyin/carcagem/actions/workflows/verify.yml). |
-| The product reached external players. | Hosted deployment, desktop/mobile recordings, and my reported playtesting counts. These are not uptime or retention measurements. |
-| Engineering debt is explicit. | The report records **41 ESLint errors, 1 warning** and a 3D bundle-size warning. These are not presented as passing checks. |
+| <img src="docs/media/v1.1.9/home-underwater.jpg" width="100%" alt="CarcaGem 1.1.9 home screen in the default Underwater theme"> | <img src="docs/media/v1.1.9/home-twilight.jpg" width="100%" alt="CarcaGem 1.1.9 home screen in the Twilight theme"> |
 
-**Tradeoff:** stronger search consumes time and worker capacity. Production targets a 1.2-second search budget, uses two server worker slots and rejects stale results. Bounded search keeps the decision path manageable; these budgets are best-effort rather than hard real-time guarantees.
+The home screen offers **Local Game**, **Online Game**, **How to Play**, and **Settings**. A saved local match can be resumed. Use the lower-right control to enter or leave fullscreen.
 
-### Run the full project
+## How to play
 
-```sh
-npm ci
-npm run verify
-HOST=127.0.0.1 npm start
-```
+### 1. Choose a game
 
-Open `http://localhost:3001`. Verification builds the backend before socket tests. Original videos use Git LFS and are optional for the example/tests; `git lfs pull` retrieves them.
+**Local Game**
 
-[Product brief](docs/PRD.md) · [Architecture](docs/architecture.md) · [Validation](docs/VALIDATION.md) · [Development notes](docs/DEVELOPMENT_NOTES.md) · [Contributions and licenses](docs/CONTRIBUTIONS.md) · [Deployment](docs/DEPLOYMENT.md)
+1. Choose two, three, or four seats.
+2. For each seat, choose a portrait, nickname, one of five colors, and Human or AI control. Player 1 starts as Human; the other seats start as AI.
+3. Choose **Standard** or **Professional** AI and a map: **Standard · 80 tiles** or **Expansion · 160 tiles**.
+4. Select **Start Game**. Your local match is saved so you can return with **Resume Local Game** from the home screen.
 
-<details>
-<summary>Full desktop and mobile gameplay recordings</summary>
+**Online Game**
 
-### Desktop gameplay
+1. Create a private room or join one with its five-digit room code.
+2. Pick your portrait and seat color, then enter a nickname. The host chooses two to four total seats and the map and AI difficulty.
+3. The host can add AI to open seats. Human guests mark themselves Ready; the host starts when the room is ready.
 
-2 minutes, 12 seconds.
+Online rooms support up to four seats in total, shared by people and AI. A room’s host controls its game options and AI pace.
 
-https://github.com/user-attachments/assets/0bf076af-8bc7-4395-8277-dcf74e529e89
+<img src="docs/media/v1.1.9/setup-local.jpg" width="100%" alt="Local setup with player count, portraits, names, five seat colors, Human or AI control, AI difficulty, and map size">
 
-[Original 1080p desktop recording](https://media.githubusercontent.com/media/laizhiyin/carcagem/main/public/backgrounds/carcagem1080p.mp4)
+### 2. Read the table
 
-### Mobile gameplay
+| Panel | What it tells you |
+| --- | --- |
+| **Next Tile** | The tile in your hand, the number remaining in the draw pile, and the current prompt. The **+** button opens the 25-type tile inventory. |
+| **Players** | Each player’s portrait, color, name, role, and live score. Expand a card for explorers remaining, treasure rewards earned, and projected endgame points for claimed roads, beaches, lighthouses, and seas. |
+| **Action History** | Recent points, treasure turns, and final rankings. Each entry uses the player’s color and the matching feature or gem icon. |
+| **Board** | The shared island and the currently available placement spaces. |
+| **Bottom-left controls** | Zoom in, zoom out, Undo, and fullscreen. |
 
-2 minutes, 2 seconds.
+The six-dot grip moves a panel. Players and Action History can be collapsed. On a wide screen, Next Tile and Players start on the left and Action History on the right. On a phone, Players starts at the upper left, Next Tile at the upper right, and Action History at the lower right.
 
-https://github.com/user-attachments/assets/2358b9d6-03a5-411f-be28-6d72b951f8c7
+<img src="docs/media/v1.1.9/table-desktop.jpg" width="100%" alt="CarcaGem 1.1.9 desktop game table with Next Tile, Players, Action History, fog reveal, and available spaces">
 
-[Original 1080p mobile recording](https://media.githubusercontent.com/media/laizhiyin/carcagem/main/public/backgrounds/carcagem1080pmo.mp4)
+<p align="center"><img src="docs/media/v1.1.9/table-mobile.jpg" width="360" alt="CarcaGem 1.1.9 mobile table with compact Players, Next Tile, Action History, and board controls"></p>
 
-</details>
+### 3. Take a turn
 
-**Contact:** [Jasmine Lai](mailto:jasminelai@foxmail.com)
+1. **Place the drawn tile.** Choose a highlighted open space connected to the island. The sea, sand, and boardwalk edges must match every neighboring tile. On a computer, hover over an available space to preview the tile. Tap or click the preview, or press **R**, to rotate it.
+2. **Claim a feature or keep your explorer.** After choosing a location, select one available colored dot on the new tile to place an explorer on that road, beach, lighthouse, or sea. A feature already claimed cannot be claimed again. Use the checkmark or **Space** to finish without placing an explorer.
+3. **Finish the turn.** Completed roads, beaches, and lighthouses score and return their explorers. Explorers at sea stay there until final scoring. The next player draws automatically unless a treasure reward grants an extra turn.
+
+The board begins under soft fog. A placed tile reveals its surrounding 3×3 area. Newly opened legal spaces have a subtle tint; the current tile preview appears when you hover or tap a legal space. A tile must connect to the existing island, so there is no remote placement.
+
+<img src="docs/media/v1.1.9/gameplay-walkthrough.gif" width="800" alt="Animated walkthrough: starting board, a tile ready to place with claimable features, then the next player's turn">
+
+*Animated walkthrough captured from the 1.1.9 interface: open board → tile and feature preview → next turn.*
+
+### 4. Score features
+
+Only explorers on a feature take part in its score. The player with the most explorers on that connected feature receives its full points. A tie for the lead gives every tied player the full score.
+
+| Feature | Example tile | When completed | If still open at game end |
+| --- | --- | --- | --- |
+| **Road** | <img src="docs/media/v1.1.9/feature-road.jpg" width="92" alt="Watercolor tile with a boardwalk road"> | 1 point per distinct tile in the connected road. | 1 point per distinct tile. |
+| **Beach** | <img src="docs/media/v1.1.9/feature-beach.jpg" width="92" alt="Watercolor tile with a connected beach"> | 2 points per distinct tile in the connected beach. | 1 point per distinct tile. |
+| **Lighthouse** | <img src="docs/media/v1.1.9/feature-lighthouse.jpg" width="92" alt="Watercolor lighthouse tile"> | 9 points when all eight surrounding spaces are occupied, including diagonals. | 1 point for the lighthouse tile plus 1 for each occupied surrounding space. |
+| **Sea** | <img src="docs/media/v1.1.9/feature-sea.jpg" width="92" alt="Watercolor sea tile"> | Sea points are counted at the end of the game. | 3 points for each distinct completed beach touching that connected sea along an edge. |
+
+A beach is counted once per sea even if it touches that sea in multiple places. Open beaches, lighthouses, and diagonal-only contact do not score sea points.
+
+During the match, the player card’s Road, Beach, Light, and Sea icons show projected endgame points for claimed features that have not scored yet. Open projections are not included in the live score.
+
+### 5. Treasure, endgame, and score review
+
+Some tiles carry a gem. If a claimed **road or beach** containing a treasure tile is completed, the player or players tied for the most explorers on that feature earn **one extra turn**. The award is automatic: a seat-colored **+1 turn** gem rises from the tile, pauses at the player card, then flies into its gem counter.
+
+The game ends when the tile supply is exhausted or no remaining tile can be placed. Final scoring adds points for claimed unfinished roads, beaches, and lighthouses, then scores eligible seas. The highest total wins; tied leaders share the win. With sound enabled, your seat gets the matching win or loss cue. The winner panel shows the player’s color, name, portrait, and a confetti celebration.
+
+Choose **Score Stats** in Final Standings to compare the six categories:
+
+- **Road**, **Beach**, and **Light** show completed points / total feature points. The second number includes endgame points for unfinished claims.
+- **Sea** is the final sea score.
+- **Total** is the player’s final score.
+- **Gems** counts treasure bonuses earned during the match.
+
+Highest values in each statistics column are bold. A dash means that an older saved match does not contain the detailed breakdown.
+
+The in-game **How to Play** dialog includes the same scoring examples, tile inventory, controls, strategy notes, and FAQ.
+
+<img src="docs/media/v1.1.9/how-to-play.jpg" width="100%" alt="CarcaGem 1.1.9 How to Play dialog with illustrated tile examples and links to the rule sections">
+
+<img src="docs/media/v1.1.9/remaining-tiles.jpg" width="100%" alt="Remaining Tiles panel listing all 25 tile types and counts">
+
+### 6. Settings and controls
+
+**Settings** contains three groups:
+
+- **Game Sound Effects** turns placement, scoring, and result sounds on or off.
+- **The Pace Of AI Turns** selects Relaxed, Balanced, or Fast timing. This changes the wait between AI actions, not the selected difficulty.
+- **Watercolor Theme** switches between Underwater and Twilight. The theme preview uses a tile from that palette.
+
+<img src="docs/media/v1.1.9/settings-themes.jpg" width="100%" alt="Settings dialog with sound toggle, three AI pace positions, and Underwater and Twilight theme previews">
+
+| Input | Action |
+| --- | --- |
+| **R** | Rotate the tile being placed. |
+| **Space** | Finish the turn without placing an explorer. |
+| **Esc** | Close the current dialog or tile inventory, or cancel a tentative placement. |
+| **Ctrl / ⌘ + Z** | Undo an available local turn, or cancel an unconfirmed online placement. |
+| **Desktop** | Drag or scroll to pan; hold Ctrl while scrolling to zoom. |
+| **Phone or tablet** | Drag to pan, pinch to zoom, and tap tiles or feature dots. |
+
+Use **Return to Home** to leave a local match; a confirmation prevents an accidental exit. Your saved local match can be resumed from the home screen. Online matches are room-based; refreshing or leaving disconnects you from the room.
+
+## Version scope
+
+This README and its referenced screenshots describe the live **1.1.9 · build 103943** game. This update changes documentation and README media only; game source files are intentionally not included in the GitHub update.
+
