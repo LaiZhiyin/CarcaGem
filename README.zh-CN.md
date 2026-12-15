@@ -11,6 +11,10 @@
 <p align="center">
   <a href="https://carcagem.online/"><strong>开始游玩 ↗</strong></a>
   &nbsp;·&nbsp;
+  <a href="docs/CarcaGem_AI_Product_Manager_Interview_Reflection.zh-CN.md">AI 产品经理项目复盘</a>
+  &nbsp;·&nbsp;
+  <a href="docs/CarcaGem_AI_Product_Manager_Interview_Reflection.md">English Project Reflection</a>
+  &nbsp;·&nbsp;
   <a href="README.md">English</a>
 </p>
 
